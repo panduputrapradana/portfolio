@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pandu Putra Pradana</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- Toast Notification -->
+<div id="toast">
+  <span class="t-icon material-symbols-outlined" style="font-size:18px">check_circle</span>
+  <span id="toast-msg">Message sent successfully!</span>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="nav-inner">
+    <a class="logo" href="#"><span>PanduPP</span>.EXE</a>
+    <nav class="desktop">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#skills" class="mobile-link">Skills</a>
+  <a href="#projects" class="mobile-link">Projects</a>
+  <a href="#experience" class="mobile-link">Experience</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero grid-bg" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="fade-up">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Available for New Projects
+      </div>
+      <h1 class="hero-title">
+        <span class="line1">Pandu Putra Pradana</span>
+        <span class="line2">Developer</span>
+      </h1>
+      <p class="hero-desc">
+        I build scalable enterprise software architectures and high-performance user interfaces with meticulous attention to detail and technical excellence.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" id="hire-btn">
+          <span class="material-symbols-outlined" style="font-size:18px">person_add</span>
+          Contact Me
+        </button>
+        <button class="btn-secondary" id="cv-btn">
+          <span class="material-symbols-outlined" style="font-size:18px">download</span>
+          Download CV
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">20+</span>
+          <span class="hero-stat-label">Projects</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">5+</span>
+          <span class="hero-stat-label">Years Exp</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">A</span>
+          <span class="hero-stat-label">Grade</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">100%</span>
+          <span class="hero-stat-label">Client Sat</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terminal Decoration -->
+  <div class="hero-terminal">
+    <div class="terminal-bar">
+      <div class="terminal-dot" style="background:#ff5f57"></div>
+      <div class="terminal-dot" style="background:#febc2e"></div>
+      <div class="terminal-dot" style="background:#28c840"></div>
+      <span style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--text3);margin-left:auto">portfolio.json</span>
+    </div>
+    <div class="terminal-body">
+      <span class="t-brace">{</span><br>
+      &nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Pandu Putra Pradana"</span>,<br>
+      &nbsp;&nbsp;<span class="t-key">"experience"</span>: <span class="t-num">5</span>,<br>
+      &nbsp;&nbsp;<span class="t-key">"status"</span>: <span class="t-str">"available"</span>,<br>
+      &nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Bandung, West Java, Indonesia"</span>,<br>
+      &nbsp;&nbsp;<span class="t-key">"open_to_new_project"</span>: <span class="t-num">true</span><br>
+      <span class="t-brace">}</span><span class="typing-cursor"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section about-section" id="about">
+  <div class="section-inner">
+    <div class="section-tag">about me</div>
+    <h2 class="section-title">About Me</h2>
+    <p class="section-sub">Developer with a passion for technical excellence</p>
+    <div class="about-grid fade-up">
+      <div class="about-card">
+        <p>
+          I am a passionate web and mobile developer with over 5 years of professional experience delivering scalable, user-focused applications. I specialize in building modern solutions using clean architecture, maintainable code, and efficient development practices that ensure performance, reliability, and excellent user experiences across multiple platforms.
+        </p>
+        <p>
+          In addition, I have strong expertise in Software Quality Assurance, including test planning, automation testing, and quality validation. My focus is to ensure every product meets high standards of functionality, usability, and stability, while continuously improving development workflows through structured testing strategies and best industry practices.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num">20+</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">5+</span>
+          <span class="stat-label">Years Exp</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">A+</span>
+          <span class="stat-label">Grade</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Client Sat</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section class="section skills-section" id="skills">
+  <div class="section-inner">
+    <div class="section-tag">technical skills</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-sub">Advanced proficiency across the modern software stack</p>
+    <div class="skills-grid">
+      <div class="skill-card fade-up">
+        <div class="skill-icon-wrap">
+          <span class="material-symbols-outlined">web</span>
+        </div>
+        <h3>Frontend</h3>
+        <div class="tags">
+          <span class="tag">React / Next.js</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">Vue.js</span>
+          <span class="tag">Bootstrap</span>
+          <span class="tag">etc.</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-icon-wrap">
+          <span class="material-symbols-outlined">dns</span>
+        </div>
+        <h3>Backend</h3>
+        <div class="tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Laravel</span>
+          <span class="tag">Nest.js</span>
+          <span class="tag">etc.</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-icon-wrap">
+          <span class="material-symbols-outlined">build</span>
+        </div>
+        <h3>Other</h3>
+        <div class="tags">
+          <span class="tag">Git / GitHub</span>
+          <span class="tag">Playwright</span>
+          <span class="tag">Vibe Coding</span>
+          <span class="tag">CI/CD</span>
+          <span class="tag">Figma</span>
+          <span class="tag">MS Office</span>
+          <span class="tag">etc.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="section projects-section" id="projects">
+  <div class="section-inner">
+    <div class="projects-header">
+      <div>
+        <div class="section-tag">selected projects</div>
+        <h2 class="section-title" style="margin-bottom:0.3rem">Selected Projects</h2>
+        <p class="section-sub" style="margin-bottom:0">A showcase of engineering excellence and product design</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1rem">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="enterprise">Enterprise</button>
+          <button class="filter-tab" data-filter="saas">SaaS</button>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="proj-prev">&#8592;</button>
+          <span class="slider-counter"><span id="proj-current">1</span> / <span id="proj-total">3</span></span>
+          <button class="slider-btn" id="proj-next">&#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slider-track-wrapper">
+      <div class="slider-track" id="proj-track">
+        <!-- Card 1 -->
+        <div class="project-card" data-cat="saas">
+          <div class="project-img">
+            <img src="assets/img/project3.png" alt="Analytics Pro"/>
+            <div class="project-overlay">
+              <button class="overlay-btn" onclick="showToast('Live demo coming soon!')"><span class="material-symbols-outlined" style="font-size:18px">link</span></button>
+              <button class="overlay-btn" onclick="showToast('Source code is private.')"><span class="material-symbols-outlined" style="font-size:18px">code</span></button>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Indofakta Online</span>
+            <div class="project-name">News portal</div>
+            <p class="project-desc">Real-time data visualization platform processing many news daily.</p>
+            <div class="project-stack">
+              <span class="stack-tag">Tailwind</span>
+              <span class="stack-tag">MySql</span>
+              <span class="stack-tag">CodeIgniter</span>
+              <span class="stack-tag">Javascript</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="project-card" data-cat="enterprise">
+          <div class="project-img">
+            <img src="assets/img/ksm.png" alt="Vault Engine"/>
+            <div class="project-overlay">
+              <button class="overlay-btn" onclick="showToast('Live demo coming soon!')"><span class="material-symbols-outlined" style="font-size:18px">link</span></button>
+              <button class="overlay-btn" onclick="showToast('Source code is private.')"><span class="material-symbols-outlined" style="font-size:18px">code</span></button>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">PT Kreasi Sarana Mandiri</span>
+            <div class="project-name">Company Profile</div>
+            <p class="project-desc">Serving as a marketing and branding tool to potential clients.</p>
+            <div class="project-stack">
+              <span class="stack-tag">Tailwind</span>
+              <span class="stack-tag">Vanilla PHP</span>
+              <span class="stack-tag">MySQL</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="project-card" data-cat="enterprise">
+          <div class="project-img">
+            <img src="assets/img/project1.png" alt="Core CLI"/>
+            <div class="project-overlay">
+              <button class="overlay-btn" onclick="showToast('Live demo coming soon!')"><span class="material-symbols-outlined" style="font-size:18px">link</span></button>
+              <button class="overlay-btn" onclick="showToast('Source code is private.')"><span class="material-symbols-outlined" style="font-size:18px">code</span></button>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">PT Almega Sejahtera</span>
+            <div class="project-name">Inventory Application</div>
+            <p class="project-desc">Application for managing inventory and stock taking of items.</p>
+            <div class="project-stack">
+              <span class="stack-tag">Node.Js</span>
+              <span class="stack-tag">CodeIgniter</span>
+              <span class="stack-tag">MySql</span>
+              <span class="stack-tag">Bootstrap</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="project-card" data-cat="enterprise">
+          <div class="project-img">
+            <img src="assets/img/project4.png" alt="Core CLI"/>
+            <div class="project-overlay">
+              <button class="overlay-btn" onclick="showToast('Live demo coming soon!')"><span class="material-symbols-outlined" style="font-size:18px">link</span></button>
+              <button class="overlay-btn" onclick="showToast('Source code is private.')"><span class="material-symbols-outlined" style="font-size:18px">code</span></button>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">EL Neptune Laundry</span>
+            <div class="project-name">ERP</div>
+            <p class="project-desc">ERP application from laundry company.</p>
+            <div class="project-stack">
+              <span class="stack-tag">PHP</span>
+              <span class="stack-tag">MySQL</span>
+              <span class="stack-tag">Bootstrap</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="project-card" data-cat="enterprise">
+          <div class="project-img">
+            <img src="assets/img/project2.png" alt="Core CLI"/>
+            <div class="project-overlay">
+              <button class="overlay-btn" onclick="showToast('Live demo coming soon!')"><span class="material-symbols-outlined" style="font-size:18px">link</span></button>
+              <button class="overlay-btn" onclick="showToast('Source code is private.')"><span class="material-symbols-outlined" style="font-size:18px">code</span></button>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">PT Asia Dream Mart</span>
+            <div class="project-name">Transaction Application</div>
+            <p class="project-desc">Application for recording transaction data for each purchase.</p>
+            <div class="project-stack">
+              <span class="stack-tag">PHP</span>
+              <span class="stack-tag">MySQL</span>
+              <span class="stack-tag">Bootstrap</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="project-card" data-cat="enterprise">
+          <div class="project-img">
+            <img src="assets/img/project5.png" alt="Core CLI"/>
+            <div class="project-overlay">
+              <button class="overlay-btn" onclick="showToast('Live demo coming soon!')"><span class="material-symbols-outlined" style="font-size:18px">link</span></button>
+              <button class="overlay-btn" onclick="showToast('Source code is private.')"><span class="material-symbols-outlined" style="font-size:18px">code</span></button>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">SMKN 7 Baleendah</span>
+            <div class="project-name">Digital invitation</div>
+            <p class="project-desc">Digital invitation for alumni reunion event.</p>
+            <div class="project-stack">
+              <span class="stack-tag">Tailwind</span>
+              <span class="stack-tag">MySQL</span>
+              <span class="stack-tag">Javascript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-dots" id="proj-dots"></div>
+  </div>
+</section>
+
+<!-- ===== PARTNERS ===== -->
+<section class="partners-section" id="partners">
+  <div class="partners-label">// Clients who have worked together</div>
+  <div class="partners-row">
+    <img src="assets/img/almega.png" alt="Google" class="partner-logo" style="height:28px"/>
+    <img src="assets/img/asiadream.png" alt="Microsoft" class="partner-logo" style="height:28px"/>
+    <img src="assets/img/indofakta.png" alt="Amazon" class="partner-logo" style="height:22px"/>
+    <img src="assets/img/smk7.png" alt="Meta" class="partner-logo" style="height:28px"/>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section class="section experience-section" id="experience">
+  <div class="section-inner">
+    <div class="section-tag">career journey</div>
+    <h2 class="section-title">Career Journey</h2>
+    <p class="section-sub">My professional growth and key milestones</p>
+    <div class="timeline fade-up">
+      <div class="timeline-item active">
+        <div class="timeline-dot"></div>
+        <span class="timeline-year">2021 — PRESENT</span>
+        <div class="timeline-title">Web/Mobile Developer</div>
+        <div class="timeline-company">Freelance</div>
+        <div class="timeline-desc">
+          I work as a Freelance Web and Mobile Developer, delivering responsive applications, maintaining client projects, and ensuring reliable, scalable solutions.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-year">2025 — Present</span>
+        <div class="timeline-title">Software Quality Assurance</div>
+        <div class="timeline-company">PT Neuronworks Indonesia</div>
+        <div class="timeline-desc">
+          I serve as a Software Quality Assurance at PT Neuronworks Indonesia, executing test cases, identifying defects, and ensuring software quality standards.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <span class="timeline-year">2022 — 2025</span>
+        <div class="timeline-title">Digital Printing Machine Operator</div>
+        <div class="timeline-company">PT Daliatex Kusuma</div>
+        <div class="timeline-desc">
+          I worked as a Digital Print Machine Operator at PT Daliatex Kusuma, managing printing processes, ensuring quality output, and maintaining equipment.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section services-section" id="services">
+  <div class="section-inner">
+    <div class="section-tag">how i can help</div>
+    <h2 class="section-title">How I Can Help</h2>
+    <p class="section-sub">Specialized services for modern digital solutions</p>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon"><span class="material-symbols-outlined">devices</span></div>
+        <h3>Web Development</h3>
+        <p>Responsive, accessible, and high-performance websites.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon"><span class="material-symbols-outlined">palette</span></div>
+        <h3>UI/UX Design</h3>
+        <p>User-centric design systems and interactive prototypes.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon"><span class="material-symbols-outlined">api</span></div>
+        <h3>API Integration</h3>
+        <p>Robust and secure third-party service connections.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon"><span class="material-symbols-outlined">bolt</span></div>
+        <h3>Automation</h3>
+        <p>CI/CD pipelines and automated testing suites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<!-- <section class="section testimonials-section" id="testimonials">
+  <div class="section-inner">
+    <div class="section-tag">client feedback</div>
+    <h2 class="section-title">Client Feedback</h2>
+    <p class="section-sub">What industry leaders say about my work</p>
+    <div class="testimonial-track-wrapper">
+      <div class="testimonial-track" id="test-track">
+        <div class="testimonial-card">
+          <div class="stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-text">"The technical precision and architectural foresight brought to our project were game-changing. He didn't just build an app; he built a platform."</p>
+          <div class="testimonial-author">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8C96wN6wSXlLShQVilsD1HFdioIOHX24nQsqsay0eHUPH-fdBlLHTFkuBu44rg_Tl7SINsdWGcGpAz8sqDZ6w-_-UsgUnL3uimLq3iHuqr8FGczBQCyotsH8IIwvHaEeS5yCTNOB_3azQRUlULKMH7Eyu6h0tw3Bc7f_WmuoVUu2Hp4yyXuNfyRxaUsWIc9zrvVrz8we8NRiMh92zEN8eY71r3Yxc51FIxUUrox-WdNtOxVOn8S5WCnSX6Gq5PZUTdM6zUK3eJa4" alt="Jonathan Reed" class="author-avatar"/>
+            <div>
+              <div class="author-name">Jonathan Reed</div>
+              <div class="author-role">CTO, FinStream</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-text">"Exceptional eye for detail. The design system implemented across our product line has revolutionized our development speed and brand consistency."</p>
+          <div class="testimonial-author">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWXdmoVHD_RcCxuycURGZJswPW8L6nwwrL9_A8AaW2wDX28mTGN4WNIe3usdATizMLi5mwe0xnllrKXVkJrf9XlI4TD6WAVkY5847URIdhQRYSOaJpkNm5SwlJYhnQCKcAwxje3J-A0hK0aUXL7w0lPx6IoKoqoqGBiLkc5G-CLA8F6dR6GbIhvq91e_uiCrb0IkixuGXEM5u7heEVhrvZNKoB7eKJu_3E-VcONwVVXa2CCNuVuDiyo2GMPUjCqjNm7vIvdFDai2I" alt="Sarah Mitchell" class="author-avatar"/>
+            <div>
+              <div class="author-name">Sarah Mitchell</div>
+              <div class="author-role">Director of Product, NexaGlobal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<!-- ===== CONTACT ===== -->
+<section class="section contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info fade-up">
+        <div class="section-tag">get in touch</div>
+        <h2 class="section-title">Get in Touch</h2>
+        <p>Ready to take your project to the next level? Let's discuss how we can work together.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon"><span class="material-symbols-outlined">mail</span></div>
+            <span>panduputrapradana27@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><span class="material-symbols-outlined">call</span></div>
+            <span>+62 858-632-382-70</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><span class="material-symbols-outlined">location_on</span></div>
+            <span>Bandung, West Java, Indonesia</span>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/panduputrapradana" class="social-link" title="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="www.linkedin.com/in/pandu-putra-pradana-1130a2386" class="social-link" title="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form fade-up">
+        <div class="form-grid">
+          <div>
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="John Doe" id="f-name"/>
+          </div>
+          <div>
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="john@example.com" id="f-email"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" placeholder="Project Inquiry" id="f-subject"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about your project..." id="f-message"></textarea>
+        </div>
+        <button class="btn-submit" id="submit-btn">
+          <span class="material-symbols-outlined" style="font-size:18px">send</span>
+          Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><span>Portfolio</span>.EXE</div>
+    <p class="footer-copy">© 2024 Engineering Lead. Built with precision.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Source Code</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
