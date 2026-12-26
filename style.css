@@ -774,14 +774,18 @@ nav.desktop a:hover::after {
   background: var(--bg);
 }
 
-.slider-track-wrapper {
-  overflow: hidden;
-  border-radius: 8px;
-}
 .slider-track {
   display: flex;
   gap: 1.5rem;
-  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 4px 0; /* ruang untuk efek hover */
+}
+.slider-track::-webkit-scrollbar {
+  display: none;
 }
 .project-card {
   flex: 0 0 calc(33.333% - 1rem);
@@ -791,11 +795,7 @@ nav.desktop a:hover::after {
   border-radius: 8px;
   overflow: hidden;
   transition: all 0.3s;
-}
-.project-card:hover {
-  border-color: var(--border-bright);
-  transform: translateY(-4px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  scroll-snap-align: start;
 }
 
 .project-img {
@@ -809,10 +809,6 @@ nav.desktop a:hover::after {
   object-fit: cover;
   transition: transform 0.5s;
   filter: brightness(0.85) saturate(0.9);
-}
-.project-card:hover .project-img img {
-  transform: scale(1.05);
-  filter: brightness(1) saturate(1.1);
 }
 
 .project-body {
@@ -833,9 +829,6 @@ nav.desktop a:hover::after {
   margin-bottom: 0.6rem;
   transition: color 0.2s;
 }
-.project-card:hover .project-name {
-  color: var(--accent);
-}
 .project-desc {
   color: var(--text2);
   font-size: 0.9rem;
@@ -855,6 +848,22 @@ nav.desktop a:hover::after {
   border-radius: 2px;
   font-family: "Space Mono", monospace;
   font-size: 0.65rem;
+}
+
+/* Hover hanya untuk mouse, supaya tidak "nyangkut" di layar sentuh */
+@media (hover: hover) {
+  .project-card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+  .project-card:hover .project-img img {
+    transform: scale(1.05);
+    filter: brightness(1) saturate(1.1);
+  }
+  .project-card:hover .project-name {
+    color: var(--accent);
+  }
 }
 
 /* Dots */
@@ -1380,8 +1389,40 @@ button:focus-visible {
   .hero-terminal {
     display: none !important;
   }
+  /* card berikutnya mengintip sebagai petunjuk bisa digeser */
+  .slider-track-wrapper {
+    margin: 0 -2rem;
+  }
+  .slider-track {
+    gap: 1rem;
+    padding: 4px 2rem;
+    scroll-padding: 0 2rem;
+  }
   .project-card {
-    flex-basis: 100%;
+    flex-basis: 88%;
+  }
+  .project-img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .project-body {
+    padding: 1.25rem;
+  }
+  .slider-controls {
+    display: none;
+  }
+  .projects-header > div:last-child,
+  .filter-tabs {
+    width: 100%;
+  }
+  .filter-tab {
+    flex: 1;
+    padding: 0.6rem 0.25rem;
+    white-space: nowrap;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
   }
   .form-grid {
     grid-template-columns: 1fr;

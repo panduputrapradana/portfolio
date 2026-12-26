@@ -103,13 +103,8 @@ function buildDots() {
   }
 }
 
-function goTo(idx) {
+function updateControls() {
   const max = getMaxIndex();
-  projIndex = Math.max(0, Math.min(idx, max));
-
-  // Geser satu card per step
-  projTrack.style.transform = `translateX(-${projIndex * getCardStep()}px)`;
-
   projCurrent.textContent = projIndex + 1;
   projTotal.textContent   = max + 1;
   projPrev.disabled = projIndex === 0;
@@ -119,6 +114,23 @@ function goTo(idx) {
     d.classList.toggle('active', i === projIndex)
   );
 }
+
+function goTo(idx) {
+  projIndex = Math.max(0, Math.min(idx, getMaxIndex()));
+  projTrack.scrollTo({ left: projIndex * getCardStep() });
+  updateControls();
+}
+
+// Geser dengan jari/trackpad ditangani browser; di sini cukup menyamakan indikator
+let scrollTimer;
+projTrack.addEventListener('scroll', () => {
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => {
+    const atEnd = projTrack.scrollLeft >= projTrack.scrollWidth - projTrack.clientWidth - 2;
+    projIndex = atEnd ? getMaxIndex() : Math.min(getMaxIndex(), Math.round(projTrack.scrollLeft / getCardStep()));
+    updateControls();
+  }, 80);
+}, { passive: true });
 
 projPrev.addEventListener('click', () => goTo(projIndex - 1));
 projNext.addEventListener('click', () => goTo(projIndex + 1));
@@ -136,7 +148,7 @@ document.querySelectorAll('.filter-tab').forEach(btn => {
 
     visibleCards = allCards.filter(c => c.style.display !== 'none');
     projIndex = 0;
-    projTrack.style.transform = 'translateX(0)';
+    projTrack.scrollTo({ left: 0, behavior: 'instant' });
     requestAnimationFrame(() => { buildDots(); goTo(0); });
   });
 });
@@ -149,14 +161,6 @@ window.addEventListener('resize', () => {
     buildDots();
     goTo(projIndex);
   }, 150);
-});
-
-// ===== TOUCH SWIPE =====
-let touchStartX = 0;
-projTrack.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-projTrack.addEventListener('touchend', e => {
-  const diff = touchStartX - e.changedTouches[0].clientX;
-  if (Math.abs(diff) > 40) diff > 0 ? goTo(projIndex + 1) : goTo(projIndex - 1);
 });
 
 // ===== INIT =====
