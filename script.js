@@ -49,12 +49,12 @@ function showToast(msg, duration = 3000) {
 }
 
 // ===== CONTACT ME (scroll to contact) =====
-document.getElementById('hire-btn').addEventListener('click', () => {
+document.getElementById('hire-btn')?.addEventListener('click', () => {
   document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
 });
 
 // ===== DOWNLOAD CV — link ke file PDF di folder assets =====
-document.getElementById('cv-btn').addEventListener('click', () => {
+document.getElementById('cv-btn')?.addEventListener('click', () => {
   const link = document.createElement('a');
   link.href = 'assets/cv.pdf';
   link.download = 'CV_PanduPutraPradana.pdf';
@@ -62,113 +62,107 @@ document.getElementById('cv-btn').addEventListener('click', () => {
   showToast('Downloading CV...');
 });
 
-// ===== PROJECTS SLIDER (per-card, smooth) =====
-const projTrack     = document.getElementById('proj-track');
-const projPrev      = document.getElementById('proj-prev');
-const projNext      = document.getElementById('proj-next');
-const projCurrent   = document.getElementById('proj-current');
-const projTotal     = document.getElementById('proj-total');
-const dotsContainer = document.getElementById('proj-dots');
+// ===== FEATURED SLIDER (halaman utama) =====
+function initSlider() {
+  const projTrack     = document.getElementById('proj-track');
+  const projPrev      = document.getElementById('proj-prev');
+  const projNext      = document.getElementById('proj-next');
+  const projCurrent   = document.getElementById('proj-current');
+  const projTotal     = document.getElementById('proj-total');
+  const dotsContainer = document.getElementById('proj-dots');
 
-let projIndex    = 0;
-let allCards     = [...projTrack.querySelectorAll('.project-card')];
-let visibleCards = [...allCards];
+  let projIndex    = 0;
+  const visibleCards = [...projTrack.querySelectorAll('.project-card')];
 
-// Lebar satu step = lebar card + gap antar card
-function getCardStep() {
-  const card = visibleCards[0];
-  if (!card) return 0;
-  const gap = parseFloat(window.getComputedStyle(projTrack).gap) || 24;
-  return card.offsetWidth + gap;
-}
-
-// Jumlah card yang terlihat sekaligus, dan posisi geser terakhir
-function getMaxIndex() {
-  const step = getCardStep();
-  if (!step) return 0;
-  const gap = step - visibleCards[0].offsetWidth;
-  const perView = Math.max(1, Math.round((projTrack.parentElement.clientWidth + gap) / step));
-  return Math.max(0, visibleCards.length - perView);
-}
-
-function buildDots() {
-  dotsContainer.innerHTML = '';
-  for (let i = 0; i <= getMaxIndex(); i++) {
-    const d = document.createElement('button');
-    d.type = 'button';
-    d.className = 'dot';
-    d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-    d.addEventListener('click', () => goTo(i));
-    dotsContainer.appendChild(d);
+  // Lebar satu step = lebar card + gap antar card
+  function getCardStep() {
+    const card = visibleCards[0];
+    if (!card) return 0;
+    const gap = parseFloat(window.getComputedStyle(projTrack).gap) || 24;
+    return card.offsetWidth + gap;
   }
-}
 
-function updateControls() {
-  const max = getMaxIndex();
-  projCurrent.textContent = projIndex + 1;
-  projTotal.textContent   = max + 1;
-  projPrev.disabled = projIndex === 0;
-  projNext.disabled = projIndex >= max;
+  // Jumlah card yang terlihat sekaligus, dan posisi geser terakhir
+  function getMaxIndex() {
+    const step = getCardStep();
+    if (!step) return 0;
+    const gap = step - visibleCards[0].offsetWidth;
+    const perView = Math.max(1, Math.round((projTrack.parentElement.clientWidth + gap) / step));
+    return Math.max(0, visibleCards.length - perView);
+  }
 
-  dotsContainer.querySelectorAll('.dot').forEach((d, i) =>
-    d.classList.toggle('active', i === projIndex)
-  );
-}
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i <= getMaxIndex(); i++) {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'dot';
+      d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      d.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(d);
+    }
+  }
 
-function goTo(idx) {
-  projIndex = Math.max(0, Math.min(idx, getMaxIndex()));
-  projTrack.scrollTo({ left: projIndex * getCardStep() });
-  updateControls();
-}
+  function updateControls() {
+    const max = getMaxIndex();
+    projCurrent.textContent = projIndex + 1;
+    projTotal.textContent   = max + 1;
+    projPrev.disabled = projIndex === 0;
+    projNext.disabled = projIndex >= max;
 
-// Geser dengan jari/trackpad ditangani browser; di sini cukup menyamakan indikator
-let scrollTimer;
-projTrack.addEventListener('scroll', () => {
-  clearTimeout(scrollTimer);
-  scrollTimer = setTimeout(() => {
-    const atEnd = projTrack.scrollLeft >= projTrack.scrollWidth - projTrack.clientWidth - 2;
-    projIndex = atEnd ? getMaxIndex() : Math.min(getMaxIndex(), Math.round(projTrack.scrollLeft / getCardStep()));
+    dotsContainer.querySelectorAll('.dot').forEach((d, i) =>
+      d.classList.toggle('active', i === projIndex)
+    );
+  }
+
+  function goTo(idx) {
+    projIndex = Math.max(0, Math.min(idx, getMaxIndex()));
+    projTrack.scrollTo({ left: projIndex * getCardStep() });
     updateControls();
-  }, 80);
-}, { passive: true });
+  }
 
-projPrev.addEventListener('click', () => goTo(projIndex - 1));
-projNext.addEventListener('click', () => goTo(projIndex + 1));
+  // Geser dengan jari/trackpad ditangani browser; di sini cukup menyamakan indikator
+  let scrollTimer;
+  projTrack.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const atEnd = projTrack.scrollLeft >= projTrack.scrollWidth - projTrack.clientWidth - 2;
+      projIndex = atEnd ? getMaxIndex() : Math.min(getMaxIndex(), Math.round(projTrack.scrollLeft / getCardStep()));
+      updateControls();
+    }, 80);
+  }, { passive: true });
 
-// ===== FILTER =====
+  projPrev.addEventListener('click', () => goTo(projIndex - 1));
+  projNext.addEventListener('click', () => goTo(projIndex + 1));
+
+  // ===== RESIZE =====
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      buildDots();
+      goTo(projIndex);
+    }, 150);
+  });
+
+  buildDots();
+  goTo(0);
+}
+if (document.getElementById('proj-track')) initSlider();
+
+// ===== FILTER (halaman semua proyek) =====
 document.querySelectorAll('.filter-tab').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.toggle('active', b === btn));
     const filter = btn.dataset.filter;
-
-    allCards.forEach(card => {
-      card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+    document.querySelectorAll('#proj-grid .project-card').forEach(card => {
+      card.style.display = (filter === 'all' || card.dataset.cat.split(' ').includes(filter)) ? '' : 'none';
     });
-
-    visibleCards = allCards.filter(c => c.style.display !== 'none');
-    projIndex = 0;
-    projTrack.scrollTo({ left: 0, behavior: 'instant' });
-    requestAnimationFrame(() => { buildDots(); goTo(0); });
   });
 });
 
-// ===== RESIZE =====
-let resizeTimer;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => {
-    buildDots();
-    goTo(projIndex);
-  }, 150);
-});
-
-// ===== INIT =====
-buildDots();
-goTo(0);
-
 // ===== CONTACT FORM (membuka aplikasi email pengunjung) =====
-document.getElementById('contact-form').addEventListener('submit', e => {
+document.getElementById('contact-form')?.addEventListener('submit', e => {
   e.preventDefault();
   const value = id => document.getElementById(id).value.trim();
   const name = value('f-name'), email = value('f-email'), message = value('f-message');

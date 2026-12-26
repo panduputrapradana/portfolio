@@ -88,7 +88,7 @@
       </div>
       <div class="hero-stats">
         <div class="hero-stat">
-          <span class="hero-stat-num">20+</span>
+          <span class="hero-stat-num">40+</span>
           <span class="hero-stat-label">Projects</span>
         </div>
         <div class="hero-stat">
@@ -136,7 +136,7 @@
       </div>
       <div class="stats-grid">
         <div class="stat-card">
-          <span class="stat-num">20+</span>
+          <span class="stat-num">40+</span>
           <span class="stat-label">Projects</span>
         </div>
         <div class="stat-card">
@@ -165,6 +165,7 @@
           <span class="tag">TypeScript</span>
           <span class="tag">Tailwind CSS</span>
           <span class="tag">Vue.js</span>
+          <span class="tag">Flutter</span>
           <span class="tag">Bootstrap</span>
           <span class="tag">etc.</span>
         </div>
@@ -179,6 +180,7 @@
           <span class="tag">MySQL</span>
           <span class="tag">Laravel</span>
           <span class="tag">Nest.js</span>
+          <span class="tag">Supabase</span>
           <span class="tag">etc.</span>
         </div>
       </div>
@@ -211,122 +213,21 @@
         <p class="section-sub" style="margin-bottom:0">A showcase of engineering excellence and product design</p>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1rem">
-        <div class="filter-tabs" id="filter-tabs">
-          <button class="filter-tab active" data-filter="all">All</button>
-          <button class="filter-tab" data-filter="apps">Business Apps</button>
-          <button class="filter-tab" data-filter="web">Websites</button>
-        </div>
         <div class="slider-controls">
           <button class="slider-btn" id="proj-prev" aria-label="Previous project">&#8592;</button>
-          <span class="slider-counter"><span id="proj-current">1</span> / <span id="proj-total">4</span></span>
+          <span class="slider-counter"><span id="proj-current">1</span> / <span id="proj-total">1</span></span>
           <button class="slider-btn" id="proj-next" aria-label="Next project">&#8594;</button>
         </div>
       </div>
     </div>
 
     <div class="slider-track-wrapper">
-      <div class="slider-track" id="proj-track">
-        <!-- Card 1 -->
-        <div class="project-card" data-cat="web">
-          <div class="project-img">
-            <img src="assets/img/project3.webp" alt="Indofakta news portal article page" width="1366" height="768" loading="lazy"/>
-          </div>
-          <div class="project-body">
-            <span class="project-cat">Indofakta Online</span>
-            <div class="project-name">News portal</div>
-            <p class="project-desc">Online news portal for publishing and reading daily news.</p>
-            <div class="project-stack">
-              <span class="stack-tag">Tailwind</span>
-              <span class="stack-tag">MySQL</span>
-              <span class="stack-tag">CodeIgniter</span>
-              <span class="stack-tag">JavaScript</span>
-            </div>
-          </div>
-        </div>
-        <!-- Card 2 -->
-        <div class="project-card" data-cat="web">
-          <div class="project-img">
-            <img src="assets/img/ksm.webp" alt="PT Kreasi Sarana Mandiri company profile website" width="1366" height="768" loading="lazy"/>
-          </div>
-          <div class="project-body">
-            <span class="project-cat">PT Kreasi Sarana Mandiri</span>
-            <div class="project-name">Company Profile</div>
-            <p class="project-desc">Serving as a marketing and branding tool to potential clients.</p>
-            <div class="project-stack">
-              <span class="stack-tag">Tailwind</span>
-              <span class="stack-tag">Vanilla PHP</span>
-              <span class="stack-tag">MySQL</span>
-            </div>
-          </div>
-        </div>
-        <!-- Card 3 -->
-        <div class="project-card" data-cat="apps">
-          <div class="project-img">
-            <img src="assets/img/project1.webp" alt="PT Almega Sejahtera inventory transaction page" width="1366" height="768" loading="lazy"/>
-          </div>
-          <div class="project-body">
-            <span class="project-cat">PT Almega Sejahtera</span>
-            <div class="project-name">Inventory Application</div>
-            <p class="project-desc">Application for managing inventory and stock taking of items.</p>
-            <div class="project-stack">
-              <span class="stack-tag">Node.js</span>
-              <span class="stack-tag">CodeIgniter</span>
-              <span class="stack-tag">MySQL</span>
-              <span class="stack-tag">Bootstrap</span>
-            </div>
-          </div>
-        </div>
-        <!-- Card 4 -->
-        <div class="project-card" data-cat="apps">
-          <div class="project-img">
-            <img src="assets/img/project4.webp" alt="EL Neptune Laundry ERP transaction list" width="1366" height="768" loading="lazy"/>
-          </div>
-          <div class="project-body">
-            <span class="project-cat">EL Neptune Laundry</span>
-            <div class="project-name">ERP</div>
-            <p class="project-desc">ERP application for a laundry company.</p>
-            <div class="project-stack">
-              <span class="stack-tag">PHP</span>
-              <span class="stack-tag">MySQL</span>
-              <span class="stack-tag">Bootstrap</span>
-            </div>
-          </div>
-        </div>
-        <!-- Card 5 -->
-        <div class="project-card" data-cat="apps">
-          <div class="project-img">
-            <img src="assets/img/project2.webp" alt="PT Asia Dream Mart customer data page" width="1366" height="768" loading="lazy"/>
-          </div>
-          <div class="project-body">
-            <span class="project-cat">PT Asia Dream Mart</span>
-            <div class="project-name">Transaction Application</div>
-            <p class="project-desc">Application for recording transaction data for each purchase.</p>
-            <div class="project-stack">
-              <span class="stack-tag">PHP</span>
-              <span class="stack-tag">MySQL</span>
-              <span class="stack-tag">Bootstrap</span>
-            </div>
-          </div>
-        </div>
-        <!-- Card 6 -->
-        <div class="project-card" data-cat="web">
-          <div class="project-img">
-            <img src="assets/img/project5.webp" alt="SMKN 7 Baleendah digital invitation cover" width="1366" height="768" loading="lazy"/>
-          </div>
-          <div class="project-body">
-            <span class="project-cat">SMKN 7 Baleendah</span>
-            <div class="project-name">Digital invitation</div>
-            <p class="project-desc">Digital invitation for alumni reunion event.</p>
-            <div class="project-stack">
-              <span class="stack-tag">Tailwind</span>
-              <span class="stack-tag">MySQL</span>
-              <span class="stack-tag">JavaScript</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="slider-track" id="proj-track"></div>
     </div>
     <div class="slider-dots" id="proj-dots"></div>
+    <div class="projects-more">
+      <a class="btn-primary" href="projects.html"><span>View all <span class="project-total">43</span> projects →</span></a>
+    </div>
   </div>
 </section>
 
@@ -514,6 +415,7 @@
   </div>
 </footer>
 
+<script src="projects-data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

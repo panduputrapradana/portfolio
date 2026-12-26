@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Projects — Pandu Putra Pradana</title>
+<meta name="description" content="All projects by Pandu Putra Pradana: websites, business systems, mobile and desktop apps."/>
+<meta name="theme-color" content="#080b10"/>
+<link rel="canonical" href="https://panduputrapradana.github.io/portfolio/projects.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Projects — Pandu Putra Pradana"/>
+<meta property="og:description" content="All projects by Pandu Putra Pradana: websites, business systems, mobile and desktop apps."/>
+<meta property="og:url" content="https://panduputrapradana.github.io/portfolio/projects.html"/>
+<meta property="og:image" content="https://panduputrapradana.github.io/portfolio/assets/img/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=api,bolt,build,call,check_circle,close,devices,dns,download,location_on,mail,menu,palette,person_add,send,web&display=block" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- Toast Notification -->
+<div id="toast" role="status" aria-live="polite">
+  <span class="t-icon material-symbols-outlined" style="font-size:18px">check_circle</span>
+  <span id="toast-msg">Message sent successfully!</span>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span>PanduPP</span>.EXE</a>
+    <nav class="desktop">
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#skills" class="mobile-link">Skills</a>
+  <a href="projects.html" class="mobile-link">Projects</a>
+  <a href="index.html#experience" class="mobile-link">Experience</a>
+  <a href="index.html#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ===== ALL PROJECTS ===== -->
+<main class="section all-projects grid-bg">
+  <div class="section-inner">
+    <div class="section-tag">portfolio</div>
+    <h1 class="section-title">All Projects</h1>
+    <p class="section-sub"><span class="project-total">43</span> projects: live websites, business systems, mobile and desktop apps.</p>
+    <div class="filter-tabs" id="filter-tabs">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="live">Live</button>
+      <button class="filter-tab" data-filter="business">Business</button>
+      <button class="filter-tab" data-filter="education">Education</button>
+      <button class="filter-tab" data-filter="government">Health &amp; Gov</button>
+      <button class="filter-tab" data-filter="web">Websites</button>
+      <button class="filter-tab" data-filter="apps">Mobile &amp; Desktop</button>
+    </div>
+    <div class="projects-grid" id="proj-grid"></div>
+    <div class="projects-more">
+      <a class="btn-primary" href="index.html#contact">Discuss your project →</a>
+    </div>
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><span>PanduPP</span>.EXE</div>
+    <p class="footer-copy">© <span id="year">2026</span> Pandu Putra Pradana</p>
+    <div class="footer-links">
+      <a href="https://github.com/panduputrapradana" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/pandu-putra-pradana-1130a2386" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/panduputrapradana/portfolio" target="_blank" rel="noopener">Source Code</a>
+    </div>
+  </div>
+</footer>
+
+<script src="projects-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
