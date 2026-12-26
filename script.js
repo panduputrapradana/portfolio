@@ -1,14 +1,17 @@
-// ===== CURSOR =====
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursor-ring');
-let mx = 0, my = 0, rx = 0, ry = 0;
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
-function animateRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animateRing); }
-animateRing();
-document.querySelectorAll('a, button, .project-card, .skill-card, .service-card').forEach(el => {
-  el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '60px'; ring.style.height = '60px'; });
-  el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; ring.style.width = '40px'; ring.style.height = '40px'; });
-});
+// ===== CURSOR (mouse only) =====
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.documentElement.classList.add('custom-cursor');
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  const animateRing = () => { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animateRing); };
+  animateRing();
+  document.querySelectorAll('a, button, .project-card, .skill-card, .service-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '60px'; ring.style.height = '60px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; ring.style.width = '40px'; ring.style.height = '40px'; });
+  });
+}
 
 // ===== SCROLL PROGRESS =====
 window.addEventListener('scroll', () => {
@@ -20,25 +23,14 @@ window.addEventListener('scroll', () => {
 // ===== MOBILE MENU =====
 const toggle = document.getElementById('menu-toggle');
 const mobileNav = document.getElementById('mobile-nav');
-let menuOpen = false;
-toggle.addEventListener('click', () => {
-  menuOpen = !menuOpen;
-  if (menuOpen) {
-    mobileNav.classList.add('open');
-    mobileNav.style.display = 'flex';
-    toggle.querySelector('.material-symbols-outlined').textContent = 'close';
-  } else {
-    mobileNav.classList.remove('open');
-    setTimeout(() => { if (!menuOpen) mobileNav.style.display = 'none'; }, 300);
-    toggle.querySelector('.material-symbols-outlined').textContent = 'menu';
-  }
-});
-document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
-  menuOpen = false;
-  mobileNav.classList.remove('open');
-  setTimeout(() => { mobileNav.style.display = 'none'; }, 300);
-  toggle.querySelector('.material-symbols-outlined').textContent = 'menu';
-}));
+function setMenu(open) {
+  mobileNav.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+  toggle.querySelector('.material-symbols-outlined').textContent = open ? 'close' : 'menu';
+}
+toggle.addEventListener('click', () => setMenu(!mobileNav.classList.contains('open')));
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
 // ===== FADE UP OBSERVER =====
 const obs = new IntersectionObserver(entries => {
@@ -47,11 +39,13 @@ const obs = new IntersectionObserver(entries => {
 document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
 
 // ===== TOAST =====
+let toastTimer;
 function showToast(msg, duration = 3000) {
   const t = document.getElementById('toast');
   document.getElementById('toast-msg').textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), duration);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), duration);
 }
 
 // ===== CONTACT ME (scroll to contact) =====
@@ -65,7 +59,7 @@ document.getElementById('cv-btn').addEventListener('click', () => {
   link.href = 'assets/cv.pdf';
   link.download = 'CV_PanduPutraPradana.pdf';
   link.click();
-  showToast('CV downloaded successfully!');
+  showToast('Downloading CV...');
 });
 
 // ===== PROJECTS SLIDER (per-card, smooth) =====
@@ -88,27 +82,38 @@ function getCardStep() {
   return card.offsetWidth + gap;
 }
 
+// Jumlah card yang terlihat sekaligus, dan posisi geser terakhir
+function getMaxIndex() {
+  const step = getCardStep();
+  if (!step) return 0;
+  const gap = step - visibleCards[0].offsetWidth;
+  const perView = Math.max(1, Math.round((projTrack.parentElement.clientWidth + gap) / step));
+  return Math.max(0, visibleCards.length - perView);
+}
+
 function buildDots() {
   dotsContainer.innerHTML = '';
-  visibleCards.forEach((_, i) => {
-    const d = document.createElement('div');
-    d.className = 'dot' + (i === projIndex ? ' active' : '');
+  for (let i = 0; i <= getMaxIndex(); i++) {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'dot';
+    d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
     d.addEventListener('click', () => goTo(i));
     dotsContainer.appendChild(d);
-  });
+  }
 }
 
 function goTo(idx) {
-  const total = visibleCards.length;
-  projIndex = Math.max(0, Math.min(idx, total - 1));
+  const max = getMaxIndex();
+  projIndex = Math.max(0, Math.min(idx, max));
 
   // Geser satu card per step
   projTrack.style.transform = `translateX(-${projIndex * getCardStep()}px)`;
 
   projCurrent.textContent = projIndex + 1;
-  projTotal.textContent   = total;
+  projTotal.textContent   = max + 1;
   projPrev.disabled = projIndex === 0;
-  projNext.disabled = projIndex >= total - 1;
+  projNext.disabled = projIndex >= max;
 
   dotsContainer.querySelectorAll('.dot').forEach((d, i) =>
     d.classList.toggle('active', i === projIndex)
@@ -141,10 +146,8 @@ let resizeTimer;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
-    projTrack.style.transform = 'translateX(0)';
-    projIndex = 0;
     buildDots();
-    goTo(0);
+    goTo(projIndex);
   }, 150);
 });
 
@@ -160,31 +163,21 @@ projTrack.addEventListener('touchend', e => {
 buildDots();
 goTo(0);
 
-// ===== CONTACT FORM =====
-document.getElementById('submit-btn').addEventListener('click', () => {
-  const name    = document.getElementById('f-name').value.trim();
-  const email   = document.getElementById('f-email').value.trim();
-  const message = document.getElementById('f-message').value.trim();
+// ===== CONTACT FORM (membuka aplikasi email pengunjung) =====
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const value = id => document.getElementById(id).value.trim();
+  const name = value('f-name'), email = value('f-email'), message = value('f-message');
+  const subject = value('f-subject') || 'Project Inquiry';
 
   if (!name || !email || !message) { showToast('Please fill in all required fields.'); return; }
-  if (!/\S+@\S+\.\S+/.test(email)) { showToast('Please enter a valid email address.'); return; }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { showToast('Please enter a valid email address.'); return; }
 
-  const btn = document.getElementById('submit-btn');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px;animation:spin 1s linear infinite">progress_activity</span> Sending...';
-
-  setTimeout(() => {
-    btn.disabled = false;
-    btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px">send</span> Send Message';
-    ['f-name','f-email','f-subject','f-message'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = '';
-    });
-    showToast("Message sent successfully! I'll get back to you soon.", 4000);
-  }, 1800);
+  const body = `${message}\n\n${name}\n${email}`;
+  window.location.href = 'mailto:panduputrapradana27@gmail.com?subject=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  showToast('Opening your email app. Press send there to deliver the message.', 5000);
 });
 
-// Spin keyframe
-const spinStyle = document.createElement('style');
-spinStyle.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
-document.head.appendChild(spinStyle);
+// ===== FOOTER YEAR =====
+document.getElementById('year').textContent = new Date().getFullYear();
