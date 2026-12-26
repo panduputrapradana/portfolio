@@ -161,20 +161,27 @@ document.querySelectorAll('.filter-tab').forEach(btn => {
   });
 });
 
-// ===== CONTACT FORM (membuka aplikasi email pengunjung) =====
+// ===== CONTACT FORM (membuka WhatsApp atau aplikasi email pengunjung) =====
 document.getElementById('contact-form')?.addEventListener('submit', e => {
   e.preventDefault();
   const value = id => document.getElementById(id).value.trim();
   const name = value('f-name'), email = value('f-email'), message = value('f-message');
   const subject = value('f-subject') || 'Project Inquiry';
+  const viaEmail = e.submitter?.value === 'email';
 
-  if (!name || !email || !message) { showToast('Please fill in all required fields.'); return; }
-  if (!/^\S+@\S+\.\S+$/.test(email)) { showToast('Please enter a valid email address.'); return; }
+  if (!name || !message || (viaEmail && !email)) { showToast('Please fill in all required fields.'); return; }
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) { showToast('Please enter a valid email address.'); return; }
 
-  const body = `${message}\n\n${name}\n${email}`;
-  window.location.href = 'mailto:panduputrapradana27@gmail.com?subject=' +
-    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  showToast('Opening your email app. Press send there to deliver the message.', 5000);
+  const sender = email ? `${name}\n${email}` : name;
+  if (viaEmail) {
+    window.location.href = 'mailto:panduputrapradana27@gmail.com?subject=' +
+      encodeURIComponent(subject) + '&body=' + encodeURIComponent(`${message}\n\n${sender}`);
+    showToast('Opening your email app. Press send there to deliver the message.', 5000);
+  } else {
+    window.open('https://wa.me/6285863238270?text=' +
+      encodeURIComponent(`*${subject}*\n\n${message}\n\n${sender}`), '_blank', 'noopener');
+    showToast('Opening WhatsApp. Press send there to deliver the message.', 5000);
+  }
 });
 
 // ===== FOOTER YEAR =====

@@ -2,6 +2,8 @@
 // Halaman utama menampilkan FEATURED_COUNT proyek pertama.
 // Gambar: assets/img/p/<id>.webp (16:9)
 const FEATURED_COUNT = 6;
+// Proyek yang punya halaman detail (isinya di project-details.js)
+const DETAIL_IDS = ['nusaerp', 'simrs', 'undangin', 'pontianakkeras', 'smk-bina-bangsa', 'nusakasir'];
 
 // [id, kategori, label, nama, deskripsi, teknologi, link (opsional)]
 const PROJECTS = [
@@ -42,16 +44,13 @@ const PROJECTS = [
   ['wartapro', 'web', 'Media', 'WartaPro', 'News portal with editorial workflow, ad management, analytics and SEO.', ['Laravel', 'Tailwind', 'MySQL']],
   ['kuizo', 'education web', 'e-Learning', 'Kuizo', 'Interactive live quizzes joined by code, link or QR, with leaderboards and certificates.', ['Laravel', 'Tailwind', 'MySQL']],
   ['cbt', 'education', 'School', 'Online Exam (CBT)', 'Computer-based exams over a school LAN, built for about 200 students at once.', ['PHP', 'SQLite']],
-  ['indofakta', 'web earlier', 'Earlier Work', 'Indofakta Online', 'Online news portal for publishing and reading daily news.', ['CodeIgniter', 'Tailwind', 'MySQL']],
-  ['almega', 'business earlier', 'Earlier Work', 'PT Almega Sejahtera Inventory', 'Inventory and stock-taking application.', ['CodeIgniter', 'Bootstrap', 'MySQL']],
-  ['neptune', 'business earlier', 'Earlier Work', 'EL Neptune Laundry ERP', 'ERP application for a laundry company.', ['PHP', 'Bootstrap', 'MySQL']],
-  ['asiadream', 'business earlier', 'Earlier Work', 'Asia Dream Mart Transactions', 'Application for recording purchase transactions.', ['PHP', 'Bootstrap', 'MySQL']],
-  ['ksm', 'web earlier', 'Earlier Work', 'PT Kreasi Sarana Mandiri', 'Company profile website.', ['PHP', 'Tailwind', 'MySQL']],
-  ['reunion', 'web earlier', 'Earlier Work', 'Alumni Reunion Invitation', 'Digital invitation for an SMKN 7 Baleendah reunion.', ['JavaScript', 'Tailwind', 'MySQL']],
 ];
 
 function projectCard([id, cat, label, name, desc, stack, url]) {
-  const link = url
+  const detail = DETAIL_IDS.includes(id)
+    ? `<a class="project-link" href="project.html?id=${id}" aria-label="Details of ${name}">View details →</a>`
+    : '';
+  const site = url
     ? `<a class="project-link" href="${url}" target="_blank" rel="noopener" aria-label="Visit ${name}">Visit website ↗</a>`
     : '';
   return `<article class="project-card" data-cat="${cat}">
@@ -61,7 +60,7 @@ function projectCard([id, cat, label, name, desc, stack, url]) {
       <h3 class="project-name">${name}</h3>
       <p class="project-desc">${desc}</p>
       <div class="project-stack">${stack.map(s => `<span class="stack-tag">${s}</span>`).join('')}</div>
-      ${link}
+      <div class="project-links">${detail}${site}</div>
     </div>
   </article>`;
 }

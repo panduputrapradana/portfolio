@@ -896,7 +896,6 @@ nav.desktop a:hover::after {
 }
 
 .project-link {
-  margin-top: auto;
   padding-top: 1rem;
   color: var(--accent);
   font-size: 0.85rem;
@@ -1350,7 +1349,7 @@ footer {
 /* Toast */
 #toast {
   position: fixed;
-  bottom: 2rem;
+  bottom: 6rem;
   right: 2rem;
   background: var(--surface);
   border: 1px solid var(--accent);
@@ -1386,6 +1385,112 @@ button:focus-visible {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.btn-email {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+/* === WHATSAPP === */
+.wa-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  background: #0f7a43;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* === PROJECT LINKS & DETAIL === */
+.project-links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+.back-link {
+  display: inline-block;
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+}
+.back-link:hover {
+  color: var(--accent);
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2rem 0 3rem;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 1.5rem;
+}
+.detail-grid h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+.detail-heading {
+  font-size: 1.5rem;
+  margin: 3rem 0 1rem;
+}
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 0.75rem 1.5rem;
+  list-style: none;
+  color: var(--text2);
+}
+.feature-list li::before {
+  content: "✓ ";
+  color: var(--accent3);
+}
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+  gap: 1.5rem;
+}
+.shots img {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.shots figcaption {
+  color: var(--text2);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* ruang di bawah footer agar tidak tertutup tombol WhatsApp */
+@media (max-width: 767px) {
+  footer {
+    padding-bottom: 6rem;
+  }
+  .wa-label {
+    display: none;
+  }
+  .wa-float {
+    padding: 0.85rem;
   }
 }
 

@@ -16,9 +16,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
 <script>document.documentElement.classList.add('js')</script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=api,bolt,build,call,check_circle,close,devices,dns,download,location_on,mail,menu,palette,person_add,send,web&display=block" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=api,bolt,build,call,chat,check_circle,close,devices,dns,domain,download,location_on,mail,menu,palette,person_add,send,smartphone,web&display=block" rel="stylesheet"/>
 <!-- Naikkan angka ?v= setiap kali style.css atau file .js diubah, supaya tidak tertahan cache -->
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -72,10 +72,10 @@
       </div>
       <h1 class="hero-title">
         <span class="line1">Pandu Putra Pradana</span>
-        <span class="line2">Developer</span>
+        <span class="line2">Web &amp; App Developer</span>
       </h1>
       <p class="hero-desc">
-        I build scalable enterprise software architectures and high-performance user interfaces with meticulous attention to detail and technical excellence.
+        I build websites, business systems such as ERP, POS and warehouse management, and mobile &amp; desktop apps for schools, companies and government offices.
       </p>
       <div class="hero-btns">
         <button class="btn-primary" id="hire-btn">
@@ -89,7 +89,7 @@
       </div>
       <div class="hero-stats">
         <div class="hero-stat">
-          <span class="hero-stat-num">40+</span>
+          <span class="hero-stat-num">35+</span>
           <span class="hero-stat-label">Projects</span>
         </div>
         <div class="hero-stat">
@@ -137,7 +137,7 @@
       </div>
       <div class="stats-grid">
         <div class="stat-card">
-          <span class="stat-num">40+</span>
+          <span class="stat-num">35+</span>
           <span class="stat-label">Projects</span>
         </div>
         <div class="stat-card">
@@ -227,7 +227,7 @@
     </div>
     <div class="slider-dots" id="proj-dots"></div>
     <div class="projects-more">
-      <a class="btn-primary" href="projects.html"><span>View all <span class="project-total">43</span> projects →</span></a>
+      <a class="btn-primary" href="projects.html"><span>View all <span class="project-total">37</span> projects →</span></a>
     </div>
   </div>
 </section>
@@ -320,6 +320,16 @@
     <p class="section-sub">Specialized services for modern digital solutions</p>
     <div class="services-grid">
       <div class="service-card fade-up">
+        <div class="service-icon"><span class="material-symbols-outlined">domain</span></div>
+        <h3>Business Systems</h3>
+        <p>ERP, POS, warehouse, HR and finance systems built around your workflow.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon"><span class="material-symbols-outlined">smartphone</span></div>
+        <h3>Mobile &amp; Desktop Apps</h3>
+        <p>Android, iOS and Windows apps with Flutter, online or offline.</p>
+      </div>
+      <div class="service-card fade-up">
         <div class="service-icon"><span class="material-symbols-outlined">devices</span></div>
         <h3>Web Development</h3>
         <p>Responsive, accessible, and high-performance websites.</p>
@@ -358,7 +368,7 @@
           </div>
           <div class="contact-item">
             <div class="contact-icon"><span class="material-symbols-outlined">call</span></div>
-            <a href="tel:+6285863238270">+62 858-6323-8270</a>
+            <a href="https://wa.me/6285863238270?text=Halo%20Mas%20Pandu%2C%20saya%20ingin%20konsultasi%20soal%20project." target="_blank" rel="noopener">+62 858-6323-8270 (WhatsApp)</a>
           </div>
           <div class="contact-item">
             <div class="contact-icon"><span class="material-symbols-outlined">location_on</span></div>
@@ -393,11 +403,15 @@
           <label class="form-label" for="f-message">Message</label>
           <textarea class="form-textarea" placeholder="Tell me about your project..." id="f-message" name="message" autocomplete="off"></textarea>
         </div>
-        <button type="submit" class="btn-submit">
+        <button type="submit" class="btn-submit" value="whatsapp">
+          <span class="material-symbols-outlined" style="font-size:18px">chat</span>
+          Send via WhatsApp
+        </button>
+        <button type="submit" class="btn-secondary btn-email" value="email">
           <span class="material-symbols-outlined" style="font-size:18px">send</span>
           Send via Email
         </button>
-        <p class="form-note">Opens your email app with the message filled in.</p>
+        <p class="form-note">Opens WhatsApp or your email app with the message filled in.</p>
       </form>
     </div>
   </div>
@@ -416,7 +430,13 @@
   </div>
 </footer>
 
-<script src="projects-data.js?v=3"></script>
-<script src="script.js?v=3"></script>
+<!-- Tombol WhatsApp melayang -->
+<a class="wa-float" href="https://wa.me/6285863238270?text=Halo%20Mas%20Pandu%2C%20saya%20ingin%20konsultasi%20soal%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="material-symbols-outlined">chat</span>
+  <span class="wa-label">WhatsApp</span>
+</a>
+
+<script src="projects-data.js?v=4"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
