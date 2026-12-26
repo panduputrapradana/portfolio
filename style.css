@@ -1452,8 +1452,12 @@ button:focus-visible {
   }
   .all-projects .filter-tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* kolom boleh menyusut */
     width: 100%;
+  }
+  .all-projects .filter-tab {
+    padding: 0.6rem 0.25rem;
+    white-space: normal;
   }
   .all-projects .filter-tab[data-filter="all"] {
     grid-column: 1 / -1;
