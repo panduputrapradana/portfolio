@@ -1448,10 +1448,15 @@ button:focus-visible {
     display: none;
   }
   .all-projects {
-    padding: 6rem 1.25rem 4rem;
+    padding: 6rem 2rem 4rem; /* sejajar dengan logo di header */
   }
   .all-projects .filter-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     width: 100%;
+  }
+  .all-projects .filter-tab[data-filter="all"] {
+    grid-column: 1 / -1;
   }
   .filter-tab {
     flex: 1 0 auto;
